@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Compass – Student Support</title>
+<meta name="claude:search" content="Campus Compass is a modern student support website for a fictional college. It has a personal dashboard, an FAQ assistant, help requests sorted by urgency, a study planner, a focus timer, a GPA calculator and a mood check-in. Rounded cards, gradient header, dark mode. Similar to a student portal or campus help desk app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#14172b;--mut:#626a83;--line:#e4e6f2;--acc:#4f46e5;--accink:#fff;--soft:#eef0ff;--warn:#b45309;--warnbg:#fff4e5;--sh:0 1px 2px rgba(20,23,43,.05),0 8px 24px rgba(20,23,43,.06);--h1:#4f46e5;--h2:#0ea5a4;--hi:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a2e;--ink:#eceefb;--mut:#9aa1c0;--line:#272b47;--acc:#8b87ff;--accink:#0e1020;--soft:#212648;--warn:#fbbf24;--warnbg:#2b2411;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a2e;--ink:#eceefb;--mut:#9aa1c0;--line:#272b47;--acc:#8b87ff;--accink:#0e1020;--soft:#212648;--warn:#fbbf24;--warnbg:#2b2411;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{display:flex;gap:10px;align-items:center}
+.lg{font-size:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--h1),var(--h2))}
+small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+.ic{border:1px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.shell{max-width:1040px;margin:0 auto;padding:16px 16px 100px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:500;padding:6px 2px;border-radius:12px;cursor:pointer}
+nav button span{font-size:20px}
+nav button[aria-selected="true"]{background:var(--soft);color:var(--acc)}
+@media(min-width:820px){.shell{display:grid;grid-template-columns:200px 1fr;gap:24px;padding-bottom:40px}nav{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start;flex-direction:column;border:0;background:none;padding:0}nav button{flex:none;flex-direction:row;gap:10px;font-size:15px;padding:10px 12px;justify-content:flex-start}}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+h3{margin:0 0 10px;font-size:16px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:var(--sh)}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:var(--hi);border-radius:22px;padding:22px;margin-bottom:14px}
+.hero p{margin:4px 0 12px;opacity:.92}
+.glass{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:var(--hi);max-width:260px}
+.glass::placeholder{color:rgba(255,255,255,.8)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.tile b{display:block;font-size:24px;letter-spacing:-.02em}
+.tile span{color:var(--mut);font-size:12px}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.act{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--sh);transition:transform .15s}
+.act:hover,.btn:hover{transform:translateY(-1px)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.btn{padding:11px 18px;border:0;border-radius:12px;background:var(--acc);color:var(--accink);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn.s{padding:6px 12px;font-size:13px;background:var(--soft);color:var(--acc)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.bub{max-width:90%;padding:10px 14px;border-radius:16px;margin:8px 0;background:var(--card);border:1px solid var(--line)}
+.bub.me{margin-left:auto;background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:var(--acc);margin-right:6px}
+.tag.u{background:var(--warnbg);color:var(--warn)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--h1),var(--h2));transition:width .3s}
+.g3{display:grid;grid-template-columns:2fr 2fr 44px;gap:8px;margin-bottom:8px}
+.g4{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.time{font-size:54px;font-weight:700;letter-spacing:-.03em;text-align:center}
+.emo{font-size:26px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 10px;cursor:pointer}
+.emo.on{border-color:var(--acc);background:var(--soft)}
+.mood{display:flex;gap:6px;height:90px;margin-top:12px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.col i{width:100%;min-height:3px;border-radius:6px;background:var(--acc)}
+.big{font-size:40px;font-weight:700;letter-spacing:-.03em}
+.done{text-decoration:line-through;opacity:.6}
+footer{font-size:12px;color:var(--mut);margin-top:8px}
+@media(max-width:520px){.g4{grid-template-columns:1fr}.tiles{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="lg">🧭</div><div><b>Campus Compass</b><small>Northfield College · demo</small></div></div>
+  <button class="ic" id="theme" aria-label="Switch light or dark mode">🌓</button>
+</header>
+<div class="shell">
+<nav id="tabs" role="tablist"></nav>
+<main>
+
+<section id="home">
+  <div class="hero">
+    <h2 id="greet"></h2>
+    <p>Here’s your day at a glance. Everything stays on this device.</p>
+    <input class="glass" id="nm" aria-label="Your name" placeholder="What should we call you?">
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="acts" id="acts"></div>
+  <div class="card"><h3>Next up</h3><div id="next"></div></div>
+  <div class="card"><h3>💡 Study tip of the day</h3><p id="tip" style="margin:0"></p></div>
+  <div class="card"><h3>Campus contacts</h3><div id="contacts"></div><footer>Sample hours and numbers for the demo.</footer></div>
+</section>
+
+<section id="ask" hidden>
+  <h2>Ask Compass</h2><p class="mut">Instant answers to common questions, any time.</p>
+  <div class="row" id="chips"></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="row"><input id="q" aria-label="Your question" placeholder="Ask about fees, deadlines, IT, counselling…" style="flex:1"><button class="btn" id="send">Ask</button></div>
+  <p class="mut" id="stats"></p>
+</section>
+
+<section id="help" hidden>
+  <h2>Request help</h2><p class="mut">Tell us what’s going on. We route it to the right team and mark urgency.</p>
+  <div class="card">
+    <label for="cat">Topic</label>
+    <select id="cat"><option>Academic</option><option>Finance</option><option>Wellbeing</option><option>IT</option><option>Admin</option></select>
+    <label for="msg">What do you need?</label>
+    <textarea id="msg" placeholder="A few sentences is plenty"></textarea>
+    <div class="row"><button class="btn" id="submit">Send request</button></div>
+    <p class="mut" id="note"></p>
+  </div>
+  <div id="tickets"></div>
+</section>
+
+<section id="plan" hidden>
+  <h2>Study planner</h2><p class="mut">Add deadlines and see what needs attention first.</p>
+  <div class="card">
+    <div class="g4">
+      <div><label for="tt">Task</label><input id="tt" placeholder="e.g. Statistics report"></div>
+      <div><label for="td">Due date</label><input id="td" type="date"></div>
+      <div><label for="th">Hours needed</label><input id="th" type="number" min="1" max="100" value="4"></div>
+    </div>
+    <div class="row"><button class="btn" id="add">Add task</button></div>
+  </div>
+  <p class="mut" id="sum"></p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div id="tasks" style="margin-top:12px"></div>
+</section>
+
+<section id="tools" hidden>
+  <h2>Student tools</h2><p class="mut">Focus, calculate and check in with yourself.</p>
+  <div class="card">
+    <h3>⏱️ Focus timer</h3>
+    <div class="mut" id="fmode" style="text-align:center"></div>
+    <div class="time" id="time">25:00</div>
+    <div class="bar"><i id="fbar"></i></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="fgo">Start</button><button class="btn s" id="freset">Reset</button></div>
+  </div>
+  <div class="card">
+    <h3>🎓 GPA calculator</h3>
+    <div id="rows"></div>
+    <div class="row" style="align-items:center"><button class="btn s" id="addrow">+ Add course</button><span class="mut" style="margin-left:auto">GPA</span><span class="big" id="gpa">–</span></div>
+  </div>
+  <div class="card">
+    <h3>💜 How are you today?</h3>
+    <div class="row" id="pick"></div>
+    <div class="mood" id="chart"></div>
+    <div id="mmsg" style="margin-top:10px"></div>
+    <footer>Last 7 days, saved only on this device.</footer>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){k==="class"?e.className=a[k]:k.startsWith("on")?e[k]=a[k]:e.setAttribute(k,a[k])}c.flat().forEach(x=>e.append(x));return e};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const daysLeft=d=>Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5);
+const dl=d=>{const n=daysLeft(d);return n<0?"Overdue":n===0?"Due today":"Due in "+n+" day"+(n>1?"s":"")};
+
+/* theme */
+const root=document.documentElement;
+const savedTheme=store.get("theme",null);if(savedTheme)root.setAttribute("data-theme",savedTheme);
+$("#theme").onclick=()=>{const cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";root.setAttribute("data-theme",n);store.set("theme",n)};
+
+/* navigation */
+const TABS=[["home","Home","🏠"],["ask","Ask","💬"],["help","Help","📨"],["plan","Planner","🗓️"],["tools","Tools","🧰"]];
+function show(id){TABS.forEach(([k])=>{$("#"+k).hidden=k!==id;$("#t-"+k).setAttribute("aria-selected",k===id)});if(id==="home")renderHome();scrollTo(0,0)}
+function go(tab,text,cat){show(tab);if(text)$("#msg").value=text;if(cat)$("#cat").value=cat}
+TABS.forEach(([k,l,i])=>$("#tabs").append(h("button",{id:"t-"+k,role:"tab","aria-selected":"false",onclick:()=>show(k)},h("span",{},i),l)));
+
+/* knowledge base for the assistant (sample content) */
+const KB=[
+{k:["drop","withdraw","add","register","registration","course","deadline"],q:"Adding or dropping a course",a:"Use the student portal, under Registration. Adds close at the end of week 2 and penalty-free drops at the end of week 4. After that, talk to your academic advisor."},
+{k:["fee","fees","tuition","pay","payment","installment","scholarship","financial","aid","loan"],q:"Fees and financial aid",a:"The Financial Aid Office offers a 3-part payment plan and a hardship fund. Apply through the portal or send a Finance request here."},
+{k:["counselling","counseling","stress","stressed","anxious","anxiety","overwhelmed","wellbeing","lonely","sleep"],q:"Counselling",a:"Counselling is free and confidential for enrolled students. Book a slot with the Counselling Centre or send a Wellbeing request and a staff member will contact you."},
+{k:["wifi","password","login","email","portal","reset","locked"],q:"Login and password problems",a:"Use “Forgot password” on the portal sign-in page. If you’re still locked out after 15 minutes, send an IT request with your student ID."},
+{k:["exam","accommodation","accommodations","disability","clash","extra"],q:"Exam accommodations",a:"Send your documentation to Student Access Services at least 3 weeks before exams. Staff will confirm the adjustments in writing."},
+{k:["transcript","certificate","letter","enrollment","enrolment","verification"],q:"Transcripts and letters",a:"Request them from the Registrar’s Office through the portal. Digital copies are usually ready within 2 working days."},
+{k:["library","hours","open","study","room","books"],q:"Library hours",a:"Open 8:00 to 22:00 on weekdays and 10:00 to 18:00 on weekends. Study rooms can be booked for up to 2 hours."},
+{k:["advisor","advising","major","career","internship","plan","grades","gpa"],q:"Meeting an academic advisor",a:"Book a 20-minute slot in the portal. Bring your degree plan and your questions about courses or grades."}
+];
+const TIPS=["Study in 25-minute blocks with short breaks. Try the focus timer.","Start with the task you’re avoiding. Ten minutes is enough to begin.","Sleep beats a late-night cram session for remembering things.","Explain a topic out loud as if teaching a friend. Gaps show up fast.","Break big assignments into small tasks with their own dates.","Ask for help early. Staff would rather hear from you in week 3 than week 12.","Review your notes within 24 hours to keep far more of them."];
+const CONTACTS=[["🧠","Counselling Centre","Mon–Fri 9:00–17:00"],["💰","Financial Aid Office","Mon–Fri 9:00–16:00"],["💻","IT Service Desk","Daily 8:00–20:00"],["📚","Library","Daily, see hours in Ask"],["🏛️","Registrar’s Office","Mon–Fri 10:00–15:00"]];
+const CRISIS=/(suicid|kill myself|end my life|self[- ]?harm|hurt myself|being abused|unsafe at home)/i;
+const crisisCard=()=>h("div",{class:"card warn"},h("strong",{},"You don’t have to handle this alone."),h("p",{},"If you are in immediate danger, call your local emergency number now. Please also contact the college counselling centre or a trusted staff member right away. A chatbot is not the right support for this."));
+
+/* ask */
+const stats=store.get("stats",{asked:0,up:0,down:0,esc:0});
+const saveStats=()=>{store.set("stats",stats);$("#stats").textContent=stats.asked?"Helpful: "+stats.up+" of "+(stats.up+stats.down)+" rated · Sent to staff: "+stats.esc:""};
+function match(text){const w=(text.toLowerCase().match(/[a-z]+/g)||[]).filter(x=>x.length>2);let best=null,top=0;for(const e of KB){let s=0;for(const k of e.k){if(w.some(x=>x===k||(x.length>3&&(k.startsWith(x)||x.startsWith(k)))))s++}if(s>top){top=s;best=e}}return best}
+function ask(text){
+  text=text.trim();if(!text)return;
+  const log=$("#log");log.append(h("div",{class:"bub me"},text));stats.asked++;
+  if(CRISIS.test(text)){log.append(crisisCard(),h("button",{class:"btn s",onclick:()=>go("help",text,"Wellbeing")},"Contact the counselling team"))}
+  else{
+    const m=match(text);
+    if(m){
+      const fb=h("div",{class:"row"});
+      fb.append(h("button",{class:"btn s",onclick:()=>{stats.up++;fb.textContent="Thanks for the feedback.";saveStats()}},"👍 Helpful"),h("button",{class:"btn s",onclick:()=>{stats.down++;stats.esc++;fb.replaceChildren(h("button",{class:"btn s",onclick:()=>go("help",text,"Academic")},"Ask a staff member instead"));saveStats()}},"👎 Not helpful"));
+      log.append(h("div",{class:"bub"},h("strong",{},m.q),h("p",{style:"margin:6px 0 0"},m.a),fb));
+    }else{stats.esc++;log.append(h("div",{class:"bub"},h("p",{style:"margin:0 0 8px"},"I’m not sure about that one, but a staff member can help."),h("button",{class:"btn s",onclick:()=>go("help",text,"Academic")},"Send this to staff")))}
+  }
+  saveStats();$("#q").value="";log.lastElementChild.scrollIntoView({block:"nearest"});
+}
+["Add or drop a course","Pay fees in installments","Book counselling","Reset my password"].forEach(s=>$("#chips").append(h("button",{class:"btn s",onclick:()=>ask(s)},s)));
+$("#send").onclick=()=>ask($("#q").value);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")ask($("#q").value)});
+$("#log").append(h("div",{class:"bub"},"Hi, I’m Compass. Ask me about fees, deadlines, IT, counselling or exams. If I can’t help, I’ll pass your question to a staff member."));
+
+/* requests */
+const TEAM={Academic:"Academic Advising",Finance:"Financial Aid Office",Wellbeing:"Counselling Centre",IT:"IT Service Desk",Admin:"Registrar’s Office"};
+const SLA={Urgent:"A staff member will contact you as soon as possible",High:"Reply within 1 working day",Normal:"Reply within 3 working days"};
+let tickets=store.get("tickets",[]);
+const triage=(t,c)=>CRISIS.test(t)?"Urgent":(/(tomorrow|today|deadline|can.?t pay|evict|hungry|drop out|fail|locked out)/i.test(t)||c==="Wellbeing")?"High":"Normal";
+function renderTickets(){
+  const box=$("#tickets");box.replaceChildren();
+  if(!tickets.length){box.append(h("p",{class:"mut"},"No requests yet."));return}
+  tickets.slice().reverse().forEach(t=>box.append(h("div",{class:"card"},
+    h("div",{},h("span",{class:"tag"+(t.p==="Urgent"?" u":"")},t.p),h("span",{class:"tag"},t.c),h("span",{class:"mut"},t.id)),
+    h("p",{style:"margin:8px 0"},t.m),h("div",{class:"mut"},"Routed to "+TEAM[t.c]+" · "+SLA[t.p]),
+    h("div",{class:"mut",style:"margin-top:6px"},"✅ Received  →  ⏳ In review  →  ◻️ Resolved"))));
+}
+$("#submit").onclick=()=>{
+  const m=$("#msg").value.trim(),c=$("#cat").value;
+  if(!m){$("#note").textContent="Please describe what you need first.";return}
+  const p=triage(m,c);tickets.push({id:"SR-"+(1001+tickets.length),c,p,m});store.set("tickets",tickets);
+  $("#msg").value="";$("#note").textContent="";renderTickets();
+  if(p==="Urgent")$("#tickets").prepend(crisisCard());
+};
+
+/* planner */
+let tasks=store.get("tasks",[]);let flabel="";
+function renderTasks(){
+  const box=$("#tasks");box.replaceChildren();
+  const open=tasks.filter(t=>!t.done);
+  const risk=open.filter(t=>{const d=daysLeft(t.d);return d<=2||t.h/Math.max(d,1)>3}).length;
+  $("#sum").textContent=tasks.length?"Open: "+open.length+" · Hours left: "+open.reduce((a,t)=>a+t.h,0)+" · At risk: "+risk:"Add your first task to get a plan sorted by due date.";
+  $("#pbar").style.width=(tasks.length?(tasks.length-open.length)/tasks.length*100:0)+"%";
+  tasks.map((t,i)=>({...t,i})).sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d)).forEach(t=>{
+    const d=daysLeft(t.d),late=!t.done&&(d<=2||t.h/Math.max(d,1)>3);
+    box.append(h("div",{class:"card"},h("div",{class:"top"},
+      h("div",{class:t.done?"done":""},h("strong",{},t.t),h("div",{class:"mut"},dl(t.d)+" · "+t.h+" h · about "+(t.h/Math.max(d,1)).toFixed(1)+" h/day"),late?h("span",{class:"tag u"},"At risk"):""),
+      h("div",{class:"row",style:"margin:0"},
+        t.done?"":h("button",{class:"btn s",onclick:()=>{flabel=t.t;drawF();show("tools")}},"Focus"),
+        h("button",{class:"btn s",onclick:()=>{tasks[t.i].done=!tasks[t.i].done;store.set("tasks",tasks);renderTasks()}},t.done?"Undo":"Done"),
+        h("button",{class:"btn s","aria-label":"Remove task",onclick:()=>{tasks.splice(t.i,1);store.set("tasks",tasks);renderTasks()}},"✕")))));
+  });
+}
+$("#add").onclick=()=>{const t=$("#tt").value.trim(),d=$("#td").value,hr=parseInt($("#th").value,10);if(!t||!d||!(hr>0))return;tasks.push({t,d,h:hr,done:false});store.set("tasks",tasks);$("#tt").value="";renderTasks()};
+
+/* focus timer */
+const DUR={focus:1500,rest:300};let mode="focus",left=DUR.focus,iv=null,end=0;
+function drawF(){
+  $("#time").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+  $("#fmode").textContent=mode==="focus"?"Focus session"+(flabel?" · "+flabel:""):"Short break";
+  $("#fbar").style.width=(100-left/DUR[mode]*100)+"%";$("#fgo").textContent=iv?"Pause":"Start";
+}
+function tick(){
+  left=Math.max(0,Math.round((end-Date.now())/1000));
+  if(left<=0){clearInterval(iv);iv=null;if(mode==="focus"){const f=store.get("focus",{}),k=ymd(new Date());f[k]=(f[k]||0)+25;store.set("focus",f)}mode=mode==="focus"?"rest":"focus";left=DUR[mode]}
+  drawF();
+}
+$("#fgo").onclick=()=>{if(iv){clearInterval(iv);iv=null}else{end=Date.now()+left*1000;iv=setInterval(tick,500)}drawF()};
+$("#freset").onclick=()=>{clearInterval(iv);iv=null;left=DUR[mode];drawF()};
+
+/* GPA */
+const GR={"A":4,"A-":3.7,"B+":3.3,"B":3,"B-":2.7,"C+":2.3,"C":2,"D":1,"F":0};
+let rows=store.get("gpa",[{c:3,g:"A"},{c:3,g:"B+"},{c:4,g:"B"}]);
+function calc(){const cr=rows.reduce((a,r)=>a+(r.c>0?r.c:0),0),pt=rows.reduce((a,r)=>a+(r.c>0?r.c*GR[r.g]:0),0);$("#gpa").textContent=cr?(pt/cr).toFixed(2):"–";store.set("gpa",rows)}
+function renderGPA(){
+  const b=$("#rows");b.replaceChildren();
+  rows.forEach((r,i)=>{
+    const ci=h("input",{type:"number",min:"1",max:"6",value:r.c,"aria-label":"Credits"});ci.oninput=()=>{r.c=+ci.value;calc()};
+    const gs=h("select",{"aria-label":"Grade"},Object.keys(GR).map(g=>h("option",{value:g},g)));gs.value=r.g;gs.onchange=()=>{r.g=gs.value;calc()};
+    b.append(h("div",{class:"g3"},ci,gs,h("button",{class:"btn s","aria-label":"Remove course",onclick:()=>{rows.splice(i,1);renderGPA()}},"✕")));
+  });
+  calc();
+}
+$("#addrow").onclick=()=>{rows.push({c:3,g:"B"});renderGPA()};
+
+/* mood check-in */
+const MO=["😞","🙁","😐","🙂","😄"];
+function renderMood(){
+  const m=store.get("mood",{}),t=ymd(new Date());
+  $("#pick").replaceChildren(...MO.map((e,i)=>h("button",{class:"emo"+(m[t]===i+1?" on":""),"aria-label":"Mood "+(i+1)+" of 5",onclick:()=>{m[t]=i+1;store.set("mood",m);renderMood()}},e)));
+  const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return d});
+  $("#chart").replaceChildren(...days.map(d=>{const v=m[ymd(d)]||0,bar=h("i");bar.style.height=(v*18)+"%";if(!v)bar.style.opacity=".25";return h("div",{class:"col"},bar,h("span",{},"SMTWTFS"[d.getDay()]))}));
+  const msg=$("#mmsg");msg.replaceChildren();
+  const low=days.slice(-3).every(d=>m[ymd(d)]&&m[ymd(d)]<=2);
+  if(m[t]&&m[t]<=2)msg.append(h("p",{style:"margin:0 0 8px"},low?"It has been a rough few days. Talking to someone can really help, and counselling is free and confidential.":"Sorry today is hard. Small steps help: some water, a short walk, or a message to a friend."),h("button",{class:"btn s",onclick:()=>go("help","","Wellbeing")},"Talk to the counselling team"));
+  else if(m[t])msg.append(h("p",{style:"margin:0"},"Good to hear. Keep doing what’s working."));
+}
+
+/* home */
+function renderHome(){
+  const hr=new Date().getHours(),n=store.get("name","");
+  $("#greet").textContent=(hr<12?"Good morning":hr<18?"Good afternoon":"Good evening")+(n?", "+n:"")+" 👋";
+  const open=tasks.filter(t=>!t.done),soon=open.filter(t=>daysLeft(t.d)<=3).length,fm=store.get("focus",{})[ymd(new Date())]||0;
+  $("#tiles").replaceChildren(...[[open.length,"Open tasks"],[soon,"Due in 3 days"],[fm+" min","Focused today"]].map(([v,l])=>h("div",{class:"tile"},h("b",{},String(v)),h("span",{},l))));
+  const nx=$("#next");nx.replaceChildren();
+  open.slice().sort((a,b)=>a.d.localeCompare(b.d)).slice(0,3).forEach(t=>nx.append(h("div",{class:"top"},h("span",{},t.t),h("span",{class:"mut"},dl(t.d)))));
+  if(!open.length)nx.append(h("p",{class:"mut",style:"margin:0"},"Nothing due. Add a task in the Planner."));
+  $("#tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+}
+$("#nm").value=store.get("name","");
+$("#nm").onchange=()=>{store.set("name",$("#nm").value.trim());renderHome()};
+[["💬","Ask a question","ask"],["📨","Get help","help"],["🗓️","Plan my week","plan"],["⏱️","Start focusing","tools"]].forEach(([i,l,t])=>$("#acts").append(h("button",{class:"act",onclick:()=>show(t)},h("span",{style:"font-size:22px"},i),l)));
+CONTACTS.forEach(([i,n,t])=>$("#contacts").append(h("div",{class:"top"},h("span",{},i+" "+n),h("span",{class:"mut"},t))));
+
+renderTickets();renderTasks();renderGPA();renderMood();drawF();saveStats();show("home");
+</script>
+</body>
+</html>
